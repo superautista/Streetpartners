@@ -1,5 +1,6 @@
 package com.angelo.streetchamadas;
 
+import android.app.Activity;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Color;
@@ -7,21 +8,18 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity {
 
     private SQLiteDatabase banco;
 
@@ -30,14 +28,12 @@ public class MainActivity extends AppCompatActivity {
 
     // Componentes da tela de Turmas
     private EditText editTurma;
-    private ListView listaTurmas;
     private ArrayList<String> turmasLista;
     private ArrayAdapter<String> adapterTurmas;
 
     // Componentes da tela de Alunos
     private EditText editAluno;
     private Spinner spinnerTurmas;
-    private ListView listaAlunos;
     private ArrayList<String> turmasNomes;
     private ArrayList<Integer> turmasIds;
     private ArrayList<String> alunosLista;
@@ -77,7 +73,7 @@ public class MainActivity extends AppCompatActivity {
 
         // TURMAS
         editTurma = findViewById(R.id.editTurma);
-        listaTurmas = findViewById(R.id.listaTurmas);
+        ListView listaTurmas = findViewById(R.id.listaTurmas);
         turmasLista = new ArrayList<>();
         adapterTurmas = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, turmasLista);
         listaTurmas.setAdapter(adapterTurmas);
@@ -85,7 +81,7 @@ public class MainActivity extends AppCompatActivity {
         // ALUNOS
         editAluno = findViewById(R.id.editAluno);
         spinnerTurmas = findViewById(R.id.spinnerTurmas);
-        listaAlunos = findViewById(R.id.listaAlunos);
+        ListView listaAlunos = findViewById(R.id.listaAlunos);
         turmasNomes = new ArrayList<>();
         turmasIds = new ArrayList<>();
         alunosLista = new ArrayList<>();
@@ -121,38 +117,72 @@ public class MainActivity extends AppCompatActivity {
 
     private void configurarBotoes() {
         // Navegação do Menu
-        findViewById(R.id.btnAbrirTurmas).setOnClickListener(v -> {
-            carregarTurmas();
-            trocarTela(telaTurmas);
+        findViewById(R.id.btnAbrirTurmas).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                carregarTurmas();
+                trocarTela(telaTurmas);
+            }
         });
-        findViewById(R.id.btnAbrirAlunos).setOnClickListener(v -> {
-            atualizarSpinners();
-            carregarAlunos();
-            trocarTela(telaAlunos);
+
+        findViewById(R.id.btnAbrirAlunos).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                atualizarSpinners();
+                carregarAlunos();
+                trocarTela(telaAlunos);
+            }
         });
-        findViewById(R.id.btnAbrirChamada).setOnClickListener(v -> {
-            atualizarSpinners();
-            trocarTela(telaChamada);
+
+        findViewById(R.id.btnAbrirChamada).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                atualizarSpinners();
+                trocarTela(telaChamada);
+            }
         });
 
         // Botões de Voltar
-        findViewById(R.id.btnVoltarTurmas).setOnClickListener(v -> trocarTela(telaMenu));
-        findViewById(R.id.btnVoltarAlunos).setOnClickListener(v -> trocarTela(telaMenu));
-        findViewById(R.id.btnVoltarChamada).setOnClickListener(v -> trocarTela(telaMenu));
+        findViewById(R.id.btnVoltarTurmas).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) { trocarTela(telaMenu); }
+        });
+        
+        findViewById(R.id.btnVoltarAlunos).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) { trocarTela(telaMenu); }
+        });
+        
+        findViewById(R.id.btnVoltarChamada).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) { trocarTela(telaMenu); }
+        });
 
         // Ações da Tela de Turmas
-        findViewById(R.id.btnSalvarTurma).setOnClickListener(v -> salvarTurma());
+        findViewById(R.id.btnSalvarTurma).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) { salvarTurma(); }
+        });
 
         // Ações da Tela de Alunos
-        findViewById(R.id.btnSalvarAluno).setOnClickListener(v -> salvarAluno());
+        findViewById(R.id.btnSalvarAluno).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) { salvarAluno(); }
+        });
 
         // Ações da Tela de Chamada
-        findViewById(R.id.btnCarregarAlunos).setOnClickListener(v -> carregarChamada());
+        findViewById(R.id.btnCarregarAlunos).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) { carregarChamada(); }
+        });
         
-        listaChamada.setOnItemClickListener((parent, view, position, id) -> {
-            chamadaAlunosPresentes.set(position, !chamadaAlunosPresentes.get(position));
-            adapterChamada.notifyDataSetChanged();
-            salvarPresenca(chamadaAlunosIds.get(position), chamadaAlunosPresentes.get(position));
+        listaChamada.setOnItemClickListener(new android.widget.AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(android.widget.AdapterView<?> parent, View view, int position, long id) {
+                chamadaAlunosPresentes.set(position, !chamadaAlunosPresentes.get(position));
+                adapterChamada.notifyDataSetChanged();
+                salvarPresenca(chamadaAlunosIds.get(position), chamadaAlunosPresentes.get(position));
+            }
         });
     }
 
@@ -254,9 +284,8 @@ public class MainActivity extends AppCompatActivity {
         cursor.close();
 
         adapterChamada = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, chamadaAlunosNomes) {
-            @NonNull
             @Override
-            public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+            public View getView(int position, View convertView, ViewGroup parent) {
                 TextView text = (TextView) super.getView(position, convertView, parent);
                 if (chamadaAlunosPresentes.get(position)) {
                     text.setTextColor(Color.parseColor("#00FF00")); 
@@ -284,4 +313,4 @@ public class MainActivity extends AppCompatActivity {
         }
         cursor.close();
     }
-    }
+}
