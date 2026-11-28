@@ -21,7 +21,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sala do Futuro"
+                android:text="Sala do AutismoChamadas"
                 android:textColor="#00FF00"
                 android:textSize="32sp"
                 android:textStyle="bold"
@@ -67,7 +67,7 @@
                 android:id="@+id/btnVoltarTurmas"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="< Voltar ao Menu"
+                android:text="Voltar ao Menu"
                 android:backgroundTint="#333333"
                 android:textColor="#FFFFFF"/>
 
@@ -108,7 +108,7 @@
                 android:id="@+id/btnVoltarAlunos"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="< Voltar ao Menu"
+                android:text="Voltar ao Menu"
                 android:backgroundTint="#333333"
                 android:textColor="#FFFFFF"/>
 
@@ -155,7 +155,7 @@
                 android:id="@+id/btnVoltarChamada"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="< Voltar ao Menu"
+                android:text="Voltar ao Menu"
                 android:backgroundTint="#333333"
                 android:textColor="#FFFFFF"/>
 
