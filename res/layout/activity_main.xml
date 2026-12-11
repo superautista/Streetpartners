@@ -2,184 +2,151 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#121212">
+    android:background="@color/fundo"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="22dp">
 
-        <!-- ================= TELA 1: MENU PRINCIPAL ================= -->
-        <LinearLayout
-            android:id="@+id/telaMenu"
+        <!-- CABEÇALHO -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="STREET"
+            android:textColor="@color/ciano"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="UberAutismos"
+            android:textColor="@color/branco"
+            android:textSize="29sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Sua viagem com mais praticidade e acolhimento."
+            android:textColor="@color/texto_secundario"
+            android:textSize="14sp" />
+
+        <!-- CARD DE SOLICITAÇÃO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_card"
             android:orientation="vertical"
-            android:gravity="center">
+            android:padding="20dp">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Sala do AutismoChamadas"
-                android:textColor="#00FF00"
-                android:textSize="32sp"
-                android:textStyle="bold"
-                android:layout_marginTop="40dp"
-                android:layout_marginBottom="40dp" />
-
-            <Button
-                android:id="@+id/btnAbrirTurmas"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:text="Gerenciar Turmas"
-                android:backgroundTint="#00FF00"
-                android:textColor="#000000"
-                android:layout_marginBottom="16dp"/>
-
-            <Button
-                android:id="@+id/btnAbrirAlunos"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:text="Gerenciar Alunos"
-                android:backgroundTint="#00FF00"
-                android:textColor="#000000"
-                android:layout_marginBottom="16dp"/>
-
-            <Button
-                android:id="@+id/btnAbrirChamada"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:text="Fazer Chamada"
-                android:backgroundTint="#00FF00"
-                android:textColor="#000000"/>
-        </LinearLayout>
-
-        <!-- ================= TELA 2: TURMAS ================= -->
-        <LinearLayout
-            android:id="@+id/telaTurmas"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:visibility="gone"> <!-- Começa escondido -->
-
-            <Button
-                android:id="@+id/btnVoltarTurmas"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Voltar ao Menu"
-                android:backgroundTint="#333333"
-                android:textColor="#FFFFFF"/>
+                android:text="PARA ONDE VAMOS?"
+                android:textColor="@color/ciano"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <EditText
-                android:id="@+id/editTurma"
+                android:id="@+id/editDestino"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Nome da turma (ex: 1º Ano A)"
-                android:textColor="#FFFFFF"
-                android:textColorHint="#AAAAAA"
-                android:layout_marginTop="16dp" />
+                android:layout_height="54dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_input"
+                android:hint="Digite seu destino"
+                android:paddingStart="15dp"
+                android:paddingEnd="15dp"
+                android:textColor="@color/branco"
+                android:textColorHint="@color/texto_secundario"
+                android:textSize="16sp" />
 
             <Button
-                android:id="@+id/btnSalvarTurma"
+                android:id="@+id/btnChamar"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Salvar Turma"
-                android:backgroundTint="#00FF00"
-                android:textColor="#000000"
-                android:layout_marginTop="8dp"/>
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_button"
+                android:text="SOLICITAR CORRIDA"
+                android:textColor="@color/fundo"
+                android:textStyle="bold" />
 
-            <ListView
-                android:id="@+id/listaTurmas"
+            <Button
+                android:id="@+id/btnWaze"
                 android:layout_width="match_parent"
-                android:layout_height="400dp"
-                android:layout_marginTop="16dp" />
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_button_outline"
+                android:text="Abrir rota no Waze"
+                android:textColor="@color/ciano" />
         </LinearLayout>
 
-        <!-- ================= TELA 3: ALUNOS ================= -->
+        <!-- CARD DO MAPA -->
         <LinearLayout
-            android:id="@+id/telaAlunos"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="MAPA DA REGIÃO"
+                android:textColor="@color/ciano"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <WebView
+                android:id="@+id/webViewMapa"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+
+        <!-- CARD DE STATUS -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_card"
             android:orientation="vertical"
-            android:visibility="gone">
+            android:padding="20dp">
 
-            <Button
-                android:id="@+id/btnVoltarAlunos"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Voltar ao Menu"
-                android:backgroundTint="#333333"
-                android:textColor="#FFFFFF"/>
-
-            <EditText
-                android:id="@+id/editAluno"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Nome do Aluno"
-                android:textColor="#FFFFFF"
-                android:textColorHint="#AAAAAA"
-                android:layout_marginTop="16dp" />
+                android:text="STATUS DA VIAGEM"
+                android:textColor="@color/ciano"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
-            <Spinner
-                android:id="@+id/spinnerTurmas"
+            <TextView
+                android:id="@+id/txtStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
-
-            <Button
-                android:id="@+id/btnSalvarAluno"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Salvar Aluno"
-                android:backgroundTint="#00FF00"
-                android:textColor="#000000"
-                android:layout_marginTop="8dp"/>
-
-            <ListView
-                android:id="@+id/listaAlunos"
-                android:layout_width="match_parent"
-                android:layout_height="400dp"
-                android:layout_marginTop="16dp" />
+                android:layout_marginTop="12dp"
+                android:text="Aguardando solicitação..."
+                android:textColor="@color/branco"
+                android:textSize="16sp" />
         </LinearLayout>
 
-        <!-- ================= TELA 4: CHAMADA ================= -->
-        <LinearLayout
-            android:id="@+id/telaChamada"
+        <!-- BOTÃO DO PIX (Fica fora do card de status para facilitar o toque) -->
+        <Button
+            android:id="@+id/btnPagar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:visibility="gone">
-
-            <Button
-                android:id="@+id/btnVoltarChamada"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Voltar ao Menu"
-                android:backgroundTint="#333333"
-                android:textColor="#FFFFFF"/>
-
-            <Spinner
-                android:id="@+id/spinnerTurmasChamada"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" />
-
-            <Button
-                android:id="@+id/btnCarregarAlunos"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Carregar Chamada"
-                android:backgroundTint="#00FF00"
-                android:textColor="#000000"
-                android:layout_marginTop="8dp"/>
-
-            <ListView
-                android:id="@+id/listaChamada"
-                android:layout_width="match_parent"
-                android:layout_height="400dp"
-                android:layout_marginTop="16dp" />
-        </LinearLayout>
+            android:layout_height="52dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_button_outline"
+            android:text="Pagar com Pix"
+            android:textColor="@color/ciano" />
 
     </LinearLayout>
 </ScrollView>
