@@ -1,15 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.angelo.streetchamadas">
+    package="com.angelo.streetpartners">
+
+    <!-- Define as versões do Android para o app rodar -->
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="33" />
+
+    <!-- Permissão para o mapa e o Waze funcionarem -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
-        android:icon="@drawable/ic_launcher.xml"
-        android:label="StreetChamadas"
-        android:theme="@android:style/Theme.Material.NoActionBar">
+        android:icon="@drawable/ic_launcher"
+        android:label="StreetUber"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
         
-        <activity android:name=".MainActivity"
-                  android:exported="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -17,4 +24,5 @@
         </activity>
         
     </application>
+
 </manifest>
